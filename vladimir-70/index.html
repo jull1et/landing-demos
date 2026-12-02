@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Юбилей Владимира 70</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE: тёплое, торжественное семейное приглашение на 70-летие
+   IDEA: печатная открытка-приглашение с золотым тиснением
+   PICTURE: арка с фото юбиляра (4 990) или большая цифра 70 в орнаменте (4 000), казахский орнамент «қошқар мүйіз»
+   COLOUR: три палитры: изумруд + золото, бордо + золото, жемчуг + шампань
+   TYPE: Cormorant Garamond для заголовков, Montserrat для текста; LAYOUT: одна колонка-открытка */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;transition:background .4s,color .4s}
+body[data-c=izumrud]{--bg:#0e3a2d;--bg2:#134736;--ink:#f4ecda;--muted:#cfc6ad;--gold:#d8b56a;--line:rgba(216,181,106,.38);--on:#0e3a2d;--wm:rgba(244,236,218,.14)}
+body[data-c=bordo]{--bg:#4a1421;--bg2:#5b1b2b;--ink:#f8ece2;--muted:#dcc6bb;--gold:#e3bd78;--line:rgba(227,189,120,.38);--on:#4a1421;--wm:rgba(248,236,226,.14)}
+body[data-c=zhemchug]{--bg:#f4f0e8;--bg2:#fffdf9;--ink:#2a2521;--muted:#6a6057;--gold:#a5803c;--line:rgba(165,128,60,.4);--on:#fff;--wm:rgba(42,37,33,.12)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+button,input{font:inherit}
+/* панель выбора варианта (только для макета) */
+.pick{position:sticky;top:0;z-index:40;background:#1b1b1b;color:#f2f2f2;padding:10px 14px;font-size:13px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.pick .row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;max-width:560px;margin:0 auto}
+.pick .row+.row{margin-top:6px}
+.pick b{font-weight:600;margin-right:2px;width:62px}
+.chip{border:1px solid #555;background:#2a2a2a;color:#eee;border-radius:99px;padding:6px 12px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.4)}
+.pick .note{max-width:560px;margin:6px auto 0;color:#bdbdbd;font-size:12px}
+/* открытка */
+.card{max-width:520px;margin:0 auto;padding:28px 20px 40px;position:relative}
+.lang{display:flex;justify-content:center;gap:6px;margin-bottom:22px}
+.lang button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 16px;min-height:40px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--on);border-color:var(--gold)}
+.hero{text-align:center}
+.kicker{font-size:15px;color:var(--muted);margin:0 0 14px}
+.orn{display:block;margin:0 auto;color:var(--gold)}
+.arch{width:min(250px,70vw);aspect-ratio:3/4;margin:18px auto 8px;border-radius:999px 999px 18px 18px;border:2px solid var(--gold);padding:8px;position:relative}
+.arch .ph{width:100%;height:100%;border-radius:999px 999px 12px 12px;background:linear-gradient(160deg,var(--bg2),var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;color:var(--muted);font-size:13px}
+.arch .ph svg{width:78%;color:var(--line)}
+.arch .ph span{position:absolute;top:42%;left:0;right:0;text-align:center}
+.badge{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--on);display:grid;place-items:center;font:600 30px/1 "Cormorant Garamond",serif;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.big70{position:relative;width:min(260px,72vw);aspect-ratio:1;margin:14px auto 0;display:grid;place-items:center}
+.big70 svg{position:absolute;inset:0;width:100%;height:100%;color:var(--gold)}
+.big70 strong{font:600 clamp(96px,30vw,128px)/1 "Cormorant Garamond",serif;color:var(--gold)}
+.name{font:600 clamp(44px,13vw,56px)/1.05 "Cormorant Garamond",serif;margin:34px 0 4px}
+.age{font:italic 500 24px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin:0}
+.text{text-align:center;font-size:16.5px;margin:26px 0 6px;text-wrap:pretty}
+.sec{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);text-align:center}
+.sec h2{font:600 30px/1.1 "Cormorant Garamond",serif;margin:0 0 14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:360px;margin:0 auto 14px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.week b{font:600 20px/1 "Cormorant Garamond",serif;color:var(--ink);width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.week .on b{background:var(--gold);color:var(--on)}
+.when{font-size:18px;margin:0}.when strong{display:block;font:600 40px/1.1 "Cormorant Garamond",serif;color:var(--gold)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:380px;margin:0 auto}
+.cd div{border:1px solid var(--line);border-radius:14px;padding:12px 4px;background:var(--bg2)}
+.cd b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--muted)}
+.place{font:600 26px/1.2 "Cormorant Garamond",serif;margin:0}
+.addr{color:var(--muted);margin:6px 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:99px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;cursor:pointer;background:none}
+.btn.fill{background:var(--gold);color:var(--on);font-weight:600}
+.btn:focus-visible,.chip:focus-visible,.lang button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+form{max-width:380px;margin:0 auto;text-align:left;display:grid;gap:12px}
+form input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:10px 14px;font-size:16px}
+form label.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+form label.opt input{accent-color:var(--gold);width:18px;height:18px}
+form .btn{width:100%}
+.ok{display:none;padding:18px;border:1px solid var(--gold);border-radius:14px;font:600 22px/1.3 "Cormorant Garamond",serif}
+.sign{margin-top:34px;text-align:center;font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--gold)}
+.music{position:fixed;right:16px;bottom:58px;z-index:30;display:none;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:99px;border:0;background:var(--gold);color:var(--on);font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.music svg{width:18px;height:18px}
+body.t4990 .music{display:inline-flex}
+body.t4990 .only4000,body.t4000 .only4990{display:none}
+/* водяной знак */
+.wm{position:fixed;inset:0;z-index:35;pointer-events:none;background-repeat:repeat}
+.wmbar{position:fixed;left:0;right:0;bottom:0;z-index:36;background:rgba(20,20,20,.88);color:#f3f3f3;text-align:center;font-size:12px;padding:9px 12px;pointer-events:none}
+body.wmon .card{padding-bottom:110px}
+@media(prefers-reduced-motion:no-preference){.hero>*{animation:up .8s both}.hero>*:nth-child(2){animation-delay:.1s}.hero>*:nth-child(3){animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body data-c="izumrud" class="t4990">
+
+<div class="pick" id="pick">
+  <div class="row"><b>Тариф</b>
+    <button class="chip" data-t="4000">4 000 ₸</button>
+    <button class="chip" data-t="4990">4 990 ₸</button>
+  </div>
+  <div class="row"><b>Цвет</b>
+    <button class="chip" data-col="izumrud"><i style="background:#0e3a2d"></i>Изумруд</button>
+    <button class="chip" data-col="bordo"><i style="background:#4a1421"></i>Бордо</button>
+    <button class="chip" data-col="zhemchug"><i style="background:#f4f0e8"></i>Жемчуг</button>
+  </div>
+  <p class="note" id="tnote"></p>
+</div>
+
+<main class="card">
+  <div class="lang" role="group" aria-label="Язык">
+    <button data-l="kz">Қазақша</button>
+    <button data-l="ru">Русский</button>
+  </div>
+
+  <header class="hero">
+    <p class="kicker" data-i="kicker"></p>
+    <svg class="orn" width="150" height="34" viewBox="0 0 150 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <g id="horn"><path d="M75 17 C 66 4, 46 4, 46 17 C 46 26, 58 26, 58 19 C 58 14, 52 14, 52 18"/><path d="M46 17 H 8"/><circle cx="4" cy="17" r="2" fill="currentColor"/></g>
+      <use href="#horn" transform="translate(150 0) scale(-1 1)"/>
+      <path d="M75 10 L 80 17 L 75 24 L 70 17 Z" fill="currentColor"/>
+    </svg>
+
+    <div class="only4990">
+      <div class="arch">
+        <div class="ph">
+          <span data-i="photo"></span>
+          <svg viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><circle cx="50" cy="26" r="18"/><path d="M8 80 C 10 52, 30 46, 50 46 C 70 46, 90 52, 92 80 Z"/></svg>
+        </div>
+        <div class="badge">70</div>
+      </div>
+    </div>
+    <div class="only4000">
+      <div class="big70">
+        <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 5"/>
+          <g id="rh"><path d="M100 8 C 92 -2, 78 4, 82 14 C 85 21, 94 18, 91 12"/><path d="M100 8 C 108 -2, 122 4, 118 14 C 115 21, 106 18, 109 12"/></g>
+          <use href="#rh" transform="rotate(90 100 100)"/><use href="#rh" transform="rotate(180 100 100)"/><use href="#rh" transform="rotate(270 100 100)"/>
+        </svg>
+        <strong>70</strong>
+      </div>
+    </div>
+
+    <h1 class="name" data-i="name"></h1>
+    <p class="age" data-i="age"></p>
+  </header>
+
+  <p class="text" data-i="text"></p>
+
+  <section class="sec">
+    <h2 data-i="whenH"></h2>
+    <div class="week" id="week"></div>
+    <p class="when"><span data-i="date"></span><strong>16:00</strong><span data-i="start"></span></p>
+  </section>
+
+  <section class="sec">
+    <h2 data-i="cdH"></h2>
+    <div class="cd" id="cd"></div>
+  </section>
+
+  <section class="sec">
+    <h2 data-i="whereH"></h2>
+    <p class="place" data-i="place"></p>
+    <p class="addr" data-i="addr"></p>
+    <div class="btns">
+      <a class="btn fill" href="https://2gis.kz/almaty/search/Sultan%20Hall%20%D0%94%D1%83%D0%BB%D0%B0%D1%82%D0%B8%20127" target="_blank" rel="noopener" data-i="gis"></a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sultan+Hall+Almaty+Dulati+127" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 data-i="rsvpH"></h2>
+    <p class="addr" data-i="rsvpT"></p>
+    <form id="rsvp">
+      <input type="text" id="gname" required autocomplete="name" data-ph="namePh">
+      <label class="opt"><input type="radio" name="a" value="1" required><span data-i="o1"></span></label>
+      <label class="opt"><input type="radio" name="a" value="2"><span data-i="o2"></span></label>
+      <label class="opt"><input type="radio" name="a" value="0"><span data-i="o3"></span></label>
+      <button class="btn fill" type="submit" data-i="send"></button>
+    </form>
+    <div class="ok" id="ok" data-i="thanks"></div>
+  </section>
+
+  <p class="sign" data-i="sign"></p>
+</main>
+
+<button class="music" id="music" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.3l-8 1.33z"/></svg>
+  <span id="mlabel"></span>
+</button>
+
+<!-- ВОДЯНОЙ ЗНАК: чтобы убрать, поставьте WATERMARK = false в скрипте ниже -->
+<div class="wm" id="wm" hidden></div>
+<div class="wmbar" id="wmbar" hidden>Макет приглашения. Автор: Юлия Устьянцева. Копирование и использование без согласования запрещено</div>
+
+<script>
+{
+const WATERMARK = true;   // false = убрать водяной знак
+const PICKER = true;      // false = убрать панель выбора тарифа и цвета
+
+const T = {
+  ru:{kicker:"Приглашение на юбилей",name:"Владимир",age:"70 лет",photo:"Здесь будет фото",
+    text:"Дорогие родные и друзья! Приглашаем вас разделить с нами радость большого праздника: 70-летия нашего дорогого папы. Будем счастливы видеть вас за праздничным столом!",
+    whenH:"Когда",date:"Четверг, 7 января 2027 года",start:"начало торжества",
+    cdH:"До праздника осталось",whereH:"Где",place:"Банкетный зал «Sultan Hall»",
+    addr:"г. Алматы, мкр. Хан-Тенгри, 127 / пр. Дулати, 127",gis:"Открыть в 2GIS",
+    rsvpH:"Вы придёте?",rsvpT:"Пожалуйста, подтвердите присутствие до 30 декабря",
+    namePh:"Ваше имя и фамилия",o1:"Приду",o2:"Придём вдвоём",o3:"К сожалению, не смогу",send:"Отправить ответ",
+    thanks:"Спасибо! Ваш ответ получен",sign:"С любовью, семья юбиляра",
+    on:"Музыка",off:"Пауза",days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
+    u:[["день","дня","дней"],["час","часа","часов"],["минута","минуты","минут"],["секунда","секунды","секунд"]],done:"Праздник начался!"},
+  kz:{kicker:"Мерейтойға шақыру",name:"Владимир",age:"70 жас",photo:"Мұнда сурет болады",
+    text:"Құрметті ағайын-туыс, дос-жарандар! Сіздерді әкеміз Владимирдің 70 жас мерейтойына арналған салтанатты ақ дастарқанымыздың қадірлі қонағы болуға шақырамыз!",
+    whenH:"Қашан",date:"2027 жылғы 7 қаңтар, бейсенбі",start:"той басталады",
+    cdH:"Тойға дейін қалды",whereH:"Қайда",place:"«Sultan Hall» банкет залы",
+    addr:"Алматы қ., Хан-Тәңірі ш/а, 127 / Дулати даңғылы, 127",gis:"2GIS-те ашу",
+    rsvpH:"Келесіз бе?",rsvpT:"Келетініңізді 30 желтоқсанға дейін растауыңызды сұраймыз",
+    namePh:"Аты-жөніңіз",o1:"Келемін",o2:"Жұбыммен келемін",o3:"Өкінішке орай, келе алмаймын",send:"Жауап жіберу",
+    thanks:"Рахмет! Жауабыңыз қабылданды",sign:"Ізгі ниетпен, мерейтой иесінің отбасы",
+    on:"Әуен",off:"Тоқтату",days:["Дс","Сс","Ср","Бс","Жм","Сн","Жс"],
+    u:[["күн"],["сағат"],["минут"],["секунд"]],done:"Той басталды!"}
+};
+const NOTES = {
+  "4000":"4 000 ₸: приглашение на двух языках, дата, таймер, адрес с картой, ответы гостей. Без музыки и фото.",
+  "4990":"4 990 ₸: всё то же, плюс фото юбиляра и музыка. Нажмите «Музыка» внизу справа."
+};
+const TARGET = new Date("2027-01-07T16:00:00+05:00").getTime();
+const body = document.body;
+let lang = "ru", tariff = "4990", color = "izumrud";
+
+function plural(n, f){ if(f.length===1) return f[0]; const a=n%10,b=n%100; return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]; }
+
+function renderLang(){
+  const t = T[lang];
+  document.documentElement.lang = lang==="kz" ? "kk" : "ru";
+  document.querySelectorAll("[data-i]").forEach(el=>{ el.textContent = t[el.dataset.i]; });
+  document.querySelectorAll("[data-ph]").forEach(el=>{ el.placeholder = t[el.dataset.ph]; });
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===lang));
+  document.getElementById("week").innerHTML = t.days.map((d,i)=>`<div class="${i===3?"on":""}">${d}<b>${4+i}</b></div>`).join("");
+  document.getElementById("mlabel").textContent = playing ? t.off : t.on;
+  tick();
+}
+function renderPick(){
+  body.dataset.c = color;
+  body.classList.toggle("t4000", tariff==="4000");
+  body.classList.toggle("t4990", tariff==="4990");
+  document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.t===tariff));
+  document.querySelectorAll("[data-col]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.col===color));
+  document.getElementById("tnote").textContent = NOTES[tariff];
+  if(tariff==="4000" && playing) toggleMusic();
+  drawWM();
+}
+function readHash(){
+  const m = location.hash.slice(1).split("-");
+  if(T && ["izumrud","bordo","zhemchug"].includes(m[0])) color = m[0];
+  if(["4000","4990"].includes(m[1])) tariff = m[1];
+  renderPick();
+}
+function setHash(){ history.replaceState(null,"","#"+color+"-"+tariff); renderPick(); }
+
+function tick(){
+  const t = T[lang], el = document.getElementById("cd");
+  let s = Math.max(0, Math.floor((TARGET - Date.now())/1000));
+  if(s===0){ el.innerHTML = `<div style="grid-column:1/-1"><b>${t.done}</b></div>`; return; }
+  const v = [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60];
+  el.innerHTML = v.map((n,i)=>`<div><b>${String(n).padStart(2,"0")}</b><span>${plural(n,t.u[i])}</span></div>`).join("");
+}
+
+/* Музыка для макета: нежный вальс, синтезируется в браузере. В готовом сайте здесь будет песня по выбору заказчика. */
+let ctx=null, playing=false, timer=null, nextT=0, step=0;
+const BEAT = 0.52;
+const MEL = [[69,2],[72,1],[77,2],[76,1],[74,2],[69,1],[65,3],[74,2],[77,1],[76,1],[74,1],[72,1],[69,2],[70,1],[67,3]];
+const CH = [[53,57,60],[53,57,60],[50,53,57],[50,53,57],[46,50,53],[48,52,58],[53,57,60],[48,52,58]];
+const hz = m => 440*Math.pow(2,(m-69)/12);
+function bell(m,t,len,vol){
+  const o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain();
+  o.type="sine"; o2.type="triangle"; o.frequency.value=hz(m); o2.frequency.value=hz(m)*2;
+  const g2=ctx.createGain(); g2.gain.value=.18;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+  o.start(t); o2.start(t); o.stop(t+len+.05); o2.stop(t+len+.05);
+}
+const SCORE = (()=>{ const ev=[]; let b=0; MEL.forEach(([m,d])=>{ ev.push([b,m,d]); b+=d; }); return {ev,len:b}; })();
+function schedule(){
+  while(nextT < ctx.currentTime + 0.6){
+    const bar = Math.floor(step/3)%8, beat = step%3, c = CH[bar];
+    if(beat===0) bell(c[0]-12, nextT, BEAT*2.6, .16); else { bell(c[1],nextT,BEAT*.9,.06); bell(c[2],nextT,BEAT*.9,.05); }
+    const pos = step % SCORE.len;
+    SCORE.ev.filter(e=>e[0]===pos).forEach(e=>bell(e[1]+12*0, nextT, BEAT*e[2]*1.4, .2));
+    nextT += BEAT; step++;
+  }
+}
+function toggleMusic(){
+  try{
+    if(!playing){
+      ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+      ctx.resume(); nextT = ctx.currentTime + .1; step = 0;
+      timer = setInterval(schedule, 120); playing = true;
+    } else { clearInterval(timer); ctx.suspend(); playing = false; }
+  }catch(e){ playing = false; }
+  const b = document.getElementById("music");
+  b.setAttribute("aria-pressed", playing);
+  document.getElementById("mlabel").textContent = playing ? T[lang].off : T[lang].on;
+}
+
+function drawWM(){
+  const wm = document.getElementById("wm");
+  if(!WATERMARK){ wm.hidden = true; document.getElementById("wmbar").hidden = true; return; }
+  wm.hidden = false; document.getElementById("wmbar").hidden = false; body.classList.add("wmon");
+  const c = getComputedStyle(body).getPropertyValue("--wm").trim();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><g transform="rotate(-28 150 95)" fill="${c}" font-family="Arial,sans-serif" text-anchor="middle"><text x="150" y="88" font-size="22" font-weight="700">МАКЕТ</text><text x="150" y="112" font-size="14">Юлия Устьянцева</text></g></svg>`;
+  wm.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.l; renderLang(); }));
+document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{ tariff=b.dataset.t; setHash(); }));
+document.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{ color=b.dataset.col; setHash(); }));
+document.getElementById("music").addEventListener("click", toggleMusic);
+document.getElementById("rsvp").addEventListener("submit", e=>{
+  e.preventDefault();
+  e.target.style.display="none";
+  document.getElementById("ok").style.display="block";
+});
+window.addEventListener("hashchange", readHash);
+if(!PICKER) document.getElementById("pick").remove();
+
+readHash();
+renderLang();
+setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
