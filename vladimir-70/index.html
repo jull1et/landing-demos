@@ -75,6 +75,9 @@ form .btn{width:100%}
 .music{position:fixed;right:16px;bottom:58px;z-index:30;display:none;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:99px;border:0;background:var(--gold);color:var(--on);font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .music svg{width:18px;height:18px}
 body.t4990 .music{display:inline-flex}
+.mnote{position:fixed;right:16px;bottom:112px;z-index:30;display:none;max-width:230px;background:#1b1b1b;color:#f3f3f3;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.mnote::after{content:"";position:absolute;right:28px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#1b1b1b}
+body.t4990 .mnote{display:block}
 body.t4990 .only4000,body.t4000 .only4990{display:none}
 /* водяной знак */
 .wm{position:fixed;inset:0;z-index:35;pointer-events:none;background-repeat:repeat}
@@ -180,6 +183,8 @@ body.wmon .card{padding-bottom:110px}
   <span id="mlabel"></span>
 </button>
 
+<div class="mnote" id="mnote">🎵 Музыку вы выбираете свою. Эта мелодия только для примера</div>
+
 <!-- ВОДЯНОЙ ЗНАК: чтобы убрать, поставьте WATERMARK = false в скрипте ниже -->
 <div class="wm" id="wm" hidden></div>
 <div class="wmbar" id="wmbar" hidden>Макет приглашения. Автор: Юлия Устьянцева. Копирование и использование без согласования запрещено</div>
@@ -213,7 +218,7 @@ const T = {
 };
 const NOTES = {
   "4000":"4 000 ₸: приглашение на двух языках, дата, таймер, адрес с картой, ответы гостей. Без музыки и фото.",
-  "4990":"4 990 ₸: всё то же, плюс фото юбиляра и музыка. Нажмите «Музыка» внизу справа."
+  "4990":"4 990 ₸: всё то же, плюс фото юбиляра и музыка. Нажмите «Музыка» внизу справа. Музыку вы выбираете свою, в макете играет пример."
 };
 const TARGET = new Date("2027-01-07T16:00:00+05:00").getTime();
 const body = document.body;
@@ -313,7 +318,7 @@ document.getElementById("rsvp").addEventListener("submit", e=>{
   document.getElementById("ok").style.display="block";
 });
 window.addEventListener("hashchange", readHash);
-if(!PICKER) document.getElementById("pick").remove();
+if(!PICKER){ document.getElementById("pick").remove(); document.getElementById("mnote").remove(); }
 
 readHash();
 renderLang();
