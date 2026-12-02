@@ -50,10 +50,16 @@ button,input{font:inherit}
 .text{text-align:center;font-size:16.5px;margin:26px 0 6px;text-wrap:pretty}
 .sec{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);text-align:center}
 .sec h2{font:600 30px/1.1 "Cormorant Garamond",serif;margin:0 0 14px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:360px;margin:0 auto 14px}
-.week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
-.week b{font:600 20px/1 "Cormorant Garamond",serif;color:var(--ink);width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
-.week .on b{background:var(--gold);color:var(--on)}
+.cal{max-width:360px;margin:0 auto 18px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:16px 12px 12px}
+.cal .mon{font:600 24px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin:0 0 10px}
+.cal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;justify-items:center}
+.cal .dw{font-size:12px;color:var(--muted);padding:2px 0 6px}
+.cal .d{font:500 18px/1 "Cormorant Garamond",serif;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.cal .we{color:var(--muted)}
+.cal .on{position:relative;background:var(--gold);color:var(--on);font-weight:600;font-size:21px}
+.cal .on::after{content:"";position:absolute;inset:-5px;border:1px solid var(--gold);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.cal .on::after{animation:pulse 2.4s ease-out infinite}@keyframes pulse{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}}
+.addcal{margin-top:16px}
 .when{font-size:18px;margin:0}.when strong{display:block;font:600 40px/1.1 "Cormorant Garamond",serif;color:var(--gold)}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:380px;margin:0 auto}
 .cd div{border:1px solid var(--line);border-radius:14px;padding:12px 4px;background:var(--bg2)}
@@ -143,8 +149,9 @@ body.wmon .card{padding-bottom:110px}
 
   <section class="sec">
     <h2 data-i="whenH"></h2>
-    <div class="week" id="week"></div>
+    <div class="cal"><p class="mon" data-i="month"></p><div class="grid" id="cal"></div></div>
     <p class="when"><span data-i="date"></span><strong>16:00</strong><span data-i="start"></span></p>
+    <a class="btn addcal" target="_blank" rel="noopener" data-i="addcal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%AE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%B0%2C%2070%20%D0%BB%D0%B5%D1%82&amp;dates=20270107T110000Z/20270107T170000Z&amp;location=Sultan%20Hall%2C%20%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%BF%D1%80.%20%D0%94%D1%83%D0%BB%D0%B0%D1%82%D0%B8%2C%20127"></a>
   </section>
 
   <section class="sec">
@@ -193,6 +200,7 @@ body.wmon .card{padding-bottom:110px}
 {
 const WATERMARK = true;   // false = убрать водяной знак
 const PICKER = true;      // false = убрать панель выбора тарифа и цвета
+const SHEET_URL = "";     // ссылка веб-приложения Google Apps Script (…/exec), куда сохранять ответы гостей
 
 const T = {
   ru:{kicker:"Приглашение на юбилей",name:"Владимир",age:"70 лет",photo:"Здесь будет фото",
@@ -203,6 +211,7 @@ const T = {
     rsvpH:"Вы придёте?",rsvpT:"Пожалуйста, подтвердите присутствие до 30 декабря",
     namePh:"Ваше имя и фамилия",o1:"Приду",o2:"Придём вдвоём",o3:"К сожалению, не смогу",send:"Отправить ответ",
     thanks:"Спасибо! Ваш ответ получен",sign:"С любовью, семья юбиляра",
+    month:"Январь 2027",addcal:"Добавить в календарь",sending:"Отправляем…",err:"Не получилось отправить. Проверьте интернет и попробуйте ещё раз",
     on:"Музыка",off:"Пауза",days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
     u:[["день","дня","дней"],["час","часа","часов"],["минута","минуты","минут"],["секунда","секунды","секунд"]],done:"Праздник начался!"},
   kz:{kicker:"Мерейтойға шақыру",name:"Владимир",age:"70 жас",photo:"Мұнда сурет болады",
@@ -213,6 +222,7 @@ const T = {
     rsvpH:"Келесіз бе?",rsvpT:"Келетініңізді 30 желтоқсанға дейін растауыңызды сұраймыз",
     namePh:"Аты-жөніңіз",o1:"Келемін",o2:"Жұбыммен келемін",o3:"Өкінішке орай, келе алмаймын",send:"Жауап жіберу",
     thanks:"Рахмет! Жауабыңыз қабылданды",sign:"Ізгі ниетпен, мерейтой иесінің отбасы",
+    month:"Қаңтар 2027",addcal:"Күнтізбеге қосу",sending:"Жіберілуде…",err:"Жіберу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз",
     on:"Әуен",off:"Тоқтату",days:["Дс","Сс","Ср","Бс","Жм","Сн","Жс"],
     u:[["күн"],["сағат"],["минут"],["секунд"]],done:"Той басталды!"}
 };
@@ -232,7 +242,11 @@ function renderLang(){
   document.querySelectorAll("[data-i]").forEach(el=>{ el.textContent = t[el.dataset.i]; });
   document.querySelectorAll("[data-ph]").forEach(el=>{ el.placeholder = t[el.dataset.ph]; });
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===lang));
-  document.getElementById("week").innerHTML = t.days.map((d,i)=>`<div class="${i===3?"on":""}">${d}<b>${4+i}</b></div>`).join("");
+  // январь 2027 начинается в пятницу: 4 пустые клетки (пн–чт)
+  const cells = t.days.map((d,i)=>`<div class="dw">${d}</div>`);
+  for(let i=0;i<4;i++) cells.push("<div></div>");
+  for(let d=1; d<=31; d++){ const wd=(d+3)%7; cells.push(`<div class="d${d===7?" on":wd>=5?" we":""}">${d}</div>`); }
+  document.getElementById("cal").innerHTML = cells.join("");
   document.getElementById("mlabel").textContent = playing ? t.off : t.on;
   tick();
 }
@@ -312,11 +326,19 @@ document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",
 document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{ tariff=b.dataset.t; setHash(); }));
 document.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{ color=b.dataset.col; setHash(); }));
 document.getElementById("music").addEventListener("click", toggleMusic);
-document.getElementById("rsvp").addEventListener("submit", e=>{
+document.getElementById("rsvp").addEventListener("submit", async e=>{
   e.preventDefault();
-  e.target.style.display="none";
-  document.getElementById("ok").style.display="block";
+  const f = e.target, btn = f.querySelector("[type=submit]");
+  const data = new URLSearchParams({ name: f.gname.value.trim(), guests: f.a.value, lang });
+  btn.disabled = true; btn.textContent = T[lang].sending;
+  if(SHEET_URL){
+    try{ await fetch(SHEET_URL, { method:"POST", mode:"no-cors", body:data }); }
+    catch(err){ btn.disabled = false; btn.textContent = T[lang].send; showErr(true); return; }
+  }
+  f.style.display = "none";
+  document.getElementById("ok").style.display = "block";
 });
+function showErr(on){ let el=document.getElementById("err"); if(!el){ el=document.createElement("p"); el.id="err"; el.className="addr"; el.setAttribute("role","alert"); document.getElementById("rsvp").append(el); } el.textContent = on ? T[lang].err : ""; }
 window.addEventListener("hashchange", readHash);
 if(!PICKER){ document.getElementById("pick").remove(); document.getElementById("mnote").remove(); }
 
